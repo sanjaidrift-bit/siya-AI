@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MAATRAM animated login experience – Community Impact & Volunteer Platform">
+  <title>MAATRAM – Welcome Back</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23D5A900'/><path d='M30 52 C30 40, 50 28, 50 28 C50 28, 70 40, 70 52 C70 64, 58 72, 50 72 C42 72, 30 64, 30 52 Z' fill='%23151713'/></svg>">
+
+  <!-- Google Fonts: Manrope, Noto Sans Tamil & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Dedicated Login Stylesheet -->
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-page">
+
+  <!-- Ambient Animated Background with Floating Geometric Shapes -->
+  <div class="ambient-background" aria-hidden="true">
+    <span class="shape shape-one"></span>
+    <span class="shape shape-two"></span>
+    <span class="shape shape-three"></span>
+    <span class="glow glow-one"></span>
+    <span class="glow glow-two"></span>
+    <div class="particle-field"></div>
+  </div>
+
+  <main class="login-shell">
+
+    <!-- Mini Brand Header -->
+    <a class="mini-brand" href="index.html" aria-label="MAATRAM home" title="Explore Community Platform">
+      <span class="brand-orbit"><span>m</span></span>
+      <span>maatram</span>
+    </a>
+
+    <!-- Center Card -->
+    <section class="login-card" aria-labelledby="login-title">
+      
+      <div class="logo-orb" aria-hidden="true">
+        <span>m</span>
+      </div>
+
+      <p class="eyebrow">COMMUNITY IMPACT PLATFORM</p>
+      <h1 id="login-title">Welcome Back</h1>
+      <p class="tamil-subtitle" lang="ta">மீண்டும் வரவேற்கிறோம்!</p>
+      <p class="card-copy" id="login-desc">Sign in to continue making every contribution count.</p>
+
+      <!-- Auth Mode Tabs (Sign In / Register) -->
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab-btn active" id="tab-login-btn">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          <span>Sign In</span>
+        </button>
+        <button type="button" class="auth-tab-btn" id="tab-register-btn">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Register</span>
+        </button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="login-form" novalidate>
+        
+        <div class="field-group">
+          <label for="username">Phone, Username or Email</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <i class="fa-regular fa-user"></i>
+            </span>
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter phone, username or email" required>
+          </div>
+          <small class="field-error" id="username-error" role="alert"></small>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password">Show</button>
+          </div>
+          <small class="field-error" id="password-error" role="alert"></small>
+        </div>
+
+        <div class="form-row">
+          <label class="remember-label">
+            <input id="remember-me" type="checkbox">
+            <span class="custom-check"></span>
+            <span>Remember me</span>
+          </label>
+          <button class="forgot-link" id="forgot-password" type="button">Forgot password?</button>
+        </div>
+
+        <button class="primary-button" id="login-button" type="submit">
+          <span class="button-label">LOGIN</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+          <span class="button-loader" aria-hidden="true"></span>
+        </button>
+
+        <!-- Quick Role Selector for Instant Testing -->
+        <div class="quick-role-picker">
+          <div class="quick-role-picker-title">
+            <span>⚡ Quick Demo Login</span>
+            <span style="font-size: 0.65rem; color: #717267;">One-click role test</span>
+          </div>
+          <div class="quick-role-chips">
+            <button type="button" class="quick-role-chip" data-user="admin@maatram.org" data-pass="admin123" title="Login as Administrator">
+              <span>👑</span>
+              <span>Admin</span>
+            </button>
+            <button type="button" class="quick-role-chip" data-user="volunteer@maatram.org" data-pass="Maatram@123" title="Login as Volunteer">
+              <span>🤝</span>
+              <span>Volunteer</span>
+            </button>
+            <button type="button" class="quick-role-chip" data-user="college.student@maatram.org" data-pass="college123" title="Login as College Student">
+              <span>🎓</span>
+              <span>College Student</span>
+            </button>
+            <button type="button" class="quick-role-chip" data-user="school.student@maatram.org" data-pass="school123" title="Login as School Student">
+              <span>🎒</span>
+              <span>School Student</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; text-align: center; font-size: 0.85rem;">
+          Don't have an account? <a href="javascript:void(0)" id="switch-to-register-link" style="color: var(--ink); font-weight: 700; text-decoration: underline;">Register here</a>
+        </div>
+
+      </form>
+
+      <!-- Registration Form with User Category / Role Selection -->
+      <form id="register-form" style="display: none;" novalidate>
+        
+        <div class="field-group">
+          <label for="reg-fullname">Full Name *</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <i class="fa-regular fa-user"></i>
+            </span>
+            <input id="reg-fullname" name="full_name" type="text" placeholder="Enter your full name" required>
+          </div>
+          <small class="field-error" id="reg-fullname-error" role="alert"></small>
+        </div>
+
+        <div class="field-group">
+          <label for="reg-phone">Phone Number *</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <i class="fa-solid fa-phone"></i>
+            </span>
+            <input id="reg-phone" name="phone" type="tel" placeholder="10-digit mobile number (e.g. 9840112233)" required>
+          </div>
+          <small class="field-error" id="reg-phone-error" role="alert"></small>
+        </div>
+
+        <div class="field-group">
+          <label for="reg-email">Email Address (Optional)</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <i class="fa-regular fa-envelope"></i>
+            </span>
+            <input id="reg-email" name="email" type="email" placeholder="name@example.com">
+          </div>
+          <small class="field-error" id="reg-email-error" role="alert"></small>
+        </div>
+
+        <div class="field-group">
+          <label for="reg-password">Password *</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+            <input id="reg-password" name="password" type="password" placeholder="Create password (min 6 chars)" required>
+            <button class="password-toggle" id="reg-password-toggle" type="button" aria-label="Show password">Show</button>
+          </div>
+          <small class="field-error" id="reg-password-error" role="alert"></small>
+        </div>
+
+        <div class="field-group">
+          <label for="reg-role">Select Your Role *</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <i class="fa-solid fa-user-tag"></i>
+            </span>
+            <select id="reg-role" name="role" required class="custom-select-box">
+              <option value="" disabled selected>-- Select Your Role --</option>
+              <option value="school_student">School Student</option>
+              <option value="college_student">College Student</option>
+              <option value="volunteer">Volunteer</option>
+            </select>
+          </div>
+          <small class="field-error" id="reg-role-error" role="alert"></small>
+          <div class="role-hint-pill" id="role-hint-pill" style="display: none;"></div>
+        </div>
+
+        <button class="primary-button" id="register-button" type="submit" style="margin-top: 10px;">
+          <span class="button-label">COMPLETE REGISTRATION</span>
+          <span class="button-arrow" aria-hidden="true">→</span>
+          <span class="button-loader" aria-hidden="true"></span>
+        </button>
+
+        <div style="margin-top: 14px; text-align: center; font-size: 0.85rem;">
+          Already registered? <a href="javascript:void(0)" id="switch-to-login-link" style="color: var(--ink); font-weight: 700; text-decoration: underline;">Sign In here</a>
+        </div>
+
+      </form>
+
+      <div class="divider">
+        <span>OR</span>
+      </div>
+
+      <button class="google-button" id="google-button" type="button">
+        <span class="google-logo" aria-hidden="true">G</span>
+        <span>Continue with Google</span>
+      </button>
+
+      <p class="oauth-note" id="oauth-note" role="status"></p>
+
+      <div style="margin-top: 18px; text-align: center;">
+        <a href="index.html" style="font-size: 0.78rem; font-weight: 700; color: #151713; text-decoration: underline; text-underline-offset: 3px;">
+          ← Browse Main Website & Public Statistics
+        </a>
+      </div>
+
+      <p class="security-note">
+        <span aria-hidden="true">🔒</span>
+        Secure authentication. Your data stays protected.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- Animated Transition Screen -->
+  <div class="transition-screen" id="transition-screen" aria-hidden="true">
+    <div class="transition-ring"></div>
+    <p class="transition-kicker">YOUR NEXT CHAPTER</p>
+    <h2 class="tamil-reveal" id="tamil-reveal" lang="ta" data-word="மாற்றம்">மாற்றம்</h2>
+    <p class="transition-loading">Preparing your impact console <span class="loading-dots">...</span></p>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Integrated Login Controller Script -->
+  <script src="login.js" defer></script>
+</body>
+</html>

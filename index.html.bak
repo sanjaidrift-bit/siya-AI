@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maatram Connect – Volunteering & Community Platform</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%23D5A900'/><path d='M30 52 C30 40, 50 28, 50 28 C50 28, 70 40, 70 52 C70 64, 58 72, 50 72 C42 72, 30 64, 30 52 Z' fill='%23FFFFFF'/></svg>">
+
+  <!-- Google Fonts: Inter & Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Pastel Mesh Glow -->
+  <div class="ambient-mesh" aria-hidden="true"></div>
+
+  <!-- ================= 1. HEADER NAVIGATION ================= -->
+  <header class="header-navbar">
+    <div class="header-container">
+      
+      <!-- Brand Logo -->
+      <a href="/" class="brand-logo-wrap" aria-label="Maatram Connect Home">
+        <div class="brand-emblem-halo">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+        </div>
+        <div class="brand-title-group">
+          <span class="brand-name">Maatram<span>Connect</span></span>
+          <span class="brand-tamil-badge" aria-hidden="true">மாற்றம்</span>
+        </div>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="nav-menu-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link-item active">Home</a>
+        
+        <!-- Opportunities Dropdown -->
+        <div class="nav-dropdown-wrap">
+          <a href="#quickAccess" class="nav-link-item">
+            <span>Opportunities</span>
+            <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem; margin-left: 2px;"></i>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="javascript:void(0)" onclick="openOpportunitiesModal()" class="nav-dropdown-item">
+              <i class="fa-solid fa-border-all"></i>
+              <span>All Opportunities</span>
+            </a>
+            <a href="javascript:void(0)" onclick="openOpportunitiesModal()" class="nav-dropdown-item">
+              <i class="fa-solid fa-book-open-reader"></i>
+              <span>Education Mentorship</span>
+            </a>
+            <a href="javascript:void(0)" onclick="openOpportunitiesModal()" class="nav-dropdown-item">
+              <i class="fa-solid fa-seedling"></i>
+              <span>Environmental Drives</span>
+            </a>
+            <a href="javascript:void(0)" onclick="openOpportunitiesModal()" class="nav-dropdown-item">
+              <i class="fa-solid fa-stethoscope"></i>
+              <span>Health & Welfare</span>
+            </a>
+            <a href="javascript:void(0)" onclick="openOpportunitiesModal()" class="nav-dropdown-item">
+              <i class="fa-solid fa-shield-heart"></i>
+              <span>Disaster Relief</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="javascript:void(0)" onclick="openLeaderboardModal()" class="nav-link-item">Leaderboard</a>
+        <a href="javascript:void(0)" onclick="openModal('aboutModal')" class="nav-link-item">About</a>
+      </nav>
+
+      <!-- Right Action Cluster (Guest or Authenticated) -->
+      <div class="nav-actions-cluster">
+        
+        <!-- Guest State Actions -->
+        <div id="navGuestActions" style="display: flex; align-items: center; gap: 0.75rem;">
+          <button type="button" class="btn-nav-login" id="headerLoginBtn" onclick="openAuthModal('login')">
+            Login
+          </button>
+          <button type="button" class="btn-nav-register" id="headerRegisterBtn" onclick="openAuthModal('register')">
+            Register
+          </button>
+        </div>
+
+        <!-- Authenticated State Actions (Auto-synced via /api/auth/me) -->
+        <div id="navUserActions" style="display: none; align-items: center; gap: 0.75rem;">
+          <div class="header-user-pill" onclick="openProfileModal()" title="View Profile">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" class="header-user-avatar" id="navUserAvatar" alt="User avatar">
+            <span class="header-user-name" id="navUserName">Volunteer</span>
+            <i class="fa-solid fa-angle-down" style="font-size: 0.75rem; color: var(--purple-primary); margin-left: 2px;"></i>
+          </div>
+          <a href="/dashboard" class="btn-nav-register" style="padding: 0.45rem 1.15rem; font-size: 0.85rem;">
+            Dashboard
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button type="button" class="mobile-nav-toggle" onclick="openAuthModal('login')" aria-label="Open Login">
+          <i class="fa-solid fa-user-circle"></i>
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= 2. HERO SECTION ================= -->
+  <section class="hero-section" id="home">
+    
+    <!-- Left Hero Content -->
+    <div class="hero-left-content">
+      <div class="hero-badge-pill">
+        <i class="fa-solid fa-sparkles"></i>
+        <span>Volunteering & Community Platform</span>
+      </div>
+
+      <h1 class="hero-title-main">Maatram Connect</h1>
+      <div class="hero-tagline-text">Volunteer • Contribute • Grow</div>
+
+      <p class="hero-supporting-text">
+        Join hands with Maatram Community and be a part of meaningful change through volunteering.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#quickAccess" class="btn-hero-primary" id="btnExploreOpportunities">
+          <span>Explore Opportunities</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <button type="button" class="btn-hero-secondary" onclick="openAuthModal('register')">
+          <i class="fa-solid fa-user-plus" style="color: var(--purple-primary);"></i>
+          <span>Become a Volunteer</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Hero Visual Component -->
+    <div class="hero-visual-card">
+      <div class="visual-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=900&auto=format&fit=crop&q=80" alt="Maatram Community Volunteers Collaborating" loading="lazy">
+        <div class="visual-overlay-gradient"></div>
+      </div>
+
+      <!-- Floating Micro Cards -->
+      <div class="floating-badge badge-top-left">
+        <div class="floating-badge-icon halo-volunteering">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+        </div>
+        <div class="floating-badge-text">
+          <div class="title">Verified Service</div>
+          <div class="subtitle">Tamper-evident logs</div>
+        </div>
+      </div>
+
+      <div class="floating-badge badge-bottom-right">
+        <div class="floating-badge-icon halo-student">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="floating-badge-text">
+          <div class="title">Student Mentorship</div>
+          <div class="subtitle">38 Districts of Tamil Nadu</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= 3. QUICK ACCESS SECTION ================= -->
+  <!-- Exactly 6 attractive, equally sized clickable cards (NO QR, NO Banking, NO Recharge) -->
+  <section class="quick-access-section" id="quickAccess">
+    
+    <div class="section-header-block">
+      <span class="section-badge">QUICK ACCESS</span>
+      <h2 class="section-title">Everything You Need in One Place</h2>
+      <p class="section-subtitle">Fast, convenient access to your volunteering activities, applications, and rankings.</p>
+    </div>
+
+    <div class="quick-access-grid">
+      
+      <!-- Card 1: Volunteering -->
+      <div class="quick-card" id="cardVolunteering">
+        <div class="quick-card-icon-halo halo-volunteering">
+          <i class="fa-solid fa-handshake-angle"></i>
+        </div>
+        <h3 class="quick-card-title">Volunteering</h3>
+        <p class="quick-card-desc">Explore and participate in volunteering activities.</p>
+        <div class="quick-card-action-row">
+          <span>Explore Activities</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </div>
+
+      <!-- Card 2: Student Application -->
+      <div class="quick-card" id="cardStudentApp">
+        <div class="quick-card-icon-halo halo-student">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <h3 class="quick-card-title">Student Application</h3>
+        <p class="quick-card-desc">Apply for student-related volunteering support and track application status.</p>
+        <div class="quick-card-action-row">
+          <span>Apply & Track</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </div>
+
+      <!-- Card 3: Ranking -->
+      <div class="quick-card" id="cardRanking">
+        <div class="quick-card-icon-halo halo-ranking">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <h3 class="quick-card-title">Ranking</h3>
+        <p class="quick-card-desc">Display volunteer leaderboard, points, achievements, and top contributors.</p>
+        <div class="quick-card-action-row">
+          <span>View Leaderboard</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </div>
+
+      <!-- Card 4: Opportunities -->
+      <div class="quick-card" id="cardOpportunities">
+        <div class="quick-card-icon-halo halo-opportunities">
+          <i class="fa-solid fa-briefcase"></i>
+        </div>
+        <h3 class="quick-card-title">Opportunities</h3>
+        <p class="quick-card-desc">Browse available online and offline volunteering opportunities.</p>
+        <div class="quick-card-action-row">
+          <span>Browse All</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </div>
+
+      <!-- Card 5: My Contributions -->
+      <div class="quick-card" id="cardContributions">
+        <div class="quick-card-icon-halo halo-contributions">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+        </div>
+        <h3 class="quick-card-title">My Contributions</h3>
+        <p class="quick-card-desc">View completed activities, contribution hours, and achievements.</p>
+        <div class="quick-card-action-row">
+          <span>View My Hours</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </div>
+
+      <!-- Card 6: Profile -->
+      <div class="quick-card" id="cardProfile">
+        <div class="quick-card-icon-halo halo-profile">
+          <i class="fa-solid fa-user-circle"></i>
+        </div>
+        <h3 class="quick-card-title">Profile</h3>
+        <p class="quick-card-desc">View and manage volunteer profile information.</p>
+        <div class="quick-card-action-row">
+          <span>Manage Profile</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= 4. OUR IMPACT SECTION ================= -->
+  <!-- Horizontal statistics section with dynamic counters from actual database records -->
+  <section class="impact-section" id="impact">
+    <div class="impact-card-wrapper">
+      
+      <div class="section-header-block" style="margin-bottom: 2rem;">
+        <span class="section-badge">OUR IMPACT</span>
+        <h2 class="section-title">Driven by Volunteers. Measured in Lives.</h2>
+        <p class="section-subtitle">Real-time milestones synchronized directly with verified community logs.</p>
+      </div>
+
+      <div class="impact-grid">
+        
+        <!-- 1. Total Volunteers -->
+        <div class="impact-stat-item">
+          <div class="impact-icon-halo purple">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="impact-stat-content">
+            <div class="impact-stat-number" id="statTotalVolunteers">0</div>
+            <div class="impact-stat-label">Total Volunteers</div>
+            <div class="impact-stat-subtext">Registered Statewide Network</div>
+          </div>
+        </div>
+
+        <!-- 2. Completed Events -->
+        <div class="impact-stat-item">
+          <div class="impact-icon-halo blue">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <div class="impact-stat-content">
+            <div class="impact-stat-number" id="statCompletedEvents">0</div>
+            <div class="impact-stat-label">Completed Events</div>
+            <div class="impact-stat-subtext">High-Impact Social Drives</div>
+          </div>
+        </div>
+
+        <!-- 3. Lives Impacted -->
+        <div class="impact-stat-item">
+          <div class="impact-icon-halo rose">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <div class="impact-stat-content">
+            <div class="impact-stat-number" id="statLivesImpacted">0</div>
+            <div class="impact-stat-label">Lives Impacted</div>
+            <div class="impact-stat-subtext">Students & Families Mentored</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 5. CALL TO ACTION (CTA) ================= -->
+  <section class="cta-section">
+    <div class="cta-banner-card">
+      <div class="cta-left-content">
+        <h2 class="cta-title">Join Maatram Today</h2>
+        <p class="cta-desc">
+          Step forward to empower students, uplift communities, and build verified leadership credentials recognized across Tamil Nadu institutions.
+        </p>
+      </div>
+      <div>
+        <button type="button" class="btn-cta-action" onclick="openAuthModal('register')">
+          Become a Volunteer
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. SITE FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      
+      <div class="footer-top-row">
+        
+        <div class="footer-brand-summary">
+          <div class="footer-brand-title">Maatram<span>Connect</span></div>
+          <p>
+            Tamil Nadu’s verified volunteer engagement and student scholarship enablement network. Fostering grassroots community transformation through education, disaster relief, and youth empowerment.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="javascript:void(0)" onclick="openOpportunitiesModal()">Explore Opportunities</a></li>
+            <li><a href="javascript:void(0)" onclick="openLeaderboardModal()">Volunteer Ranking</a></li>
+            <li><a href="javascript:void(0)" onclick="openModal('studentModal')">Student Application</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Platform</h4>
+          <ul class="footer-links-list">
+            <li><a href="/dashboard">Volunteer Dashboard</a></li>
+            <li><a href="javascript:void(0)" onclick="openContributionsModal()">Contribution Tracker</a></li>
+            <li><a href="javascript:void(0)" onclick="openModal('aboutModal')">About Maatram</a></li>
+            <li><a href="javascript:void(0)" onclick="openAuthModal('login')">Sign In</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Headquarters</h4>
+          <ul class="footer-links-list">
+            <li><i class="fa-solid fa-location-dot me-2" style="color: var(--purple-primary);"></i>Chennai Central Chapter</li>
+            <li><i class="fa-solid fa-phone me-2" style="color: var(--purple-primary);"></i>+91 98401 12233</li>
+            <li><i class="fa-solid fa-envelope me-2" style="color: var(--purple-primary);"></i>connect@maatram.org</li>
+            <li><i class="fa-solid fa-globe me-2" style="color: var(--purple-primary);"></i>Tamil Nadu, India</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-row">
+        <div>© 2026 Maatram Foundation. All rights reserved. Registered Social Trust.</div>
+        <div>Tamper-Evident Volunteer Credentialing System</div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= 7. INTERACTIVE PRODUCTION MODALS ================= -->
+
+  <!-- Modal 1: Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-dialog-card">
+      <div class="modal-header-block">
+        <h3 class="modal-header-title">Sign In to Maatram Connect</h3>
+        <button type="button" class="modal-close-btn" onclick="closeModal('loginModal')" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-block">
+        <div id="loginErrorBanner" style="display: none;"></div>
+
+        <form id="modalLoginForm">
+          <div class="form-group-wrap">
+            <label class="form-label-custom" for="loginIdentifier">Email or Mobile Number</label>
+            <input type="text" id="loginIdentifier" class="form-input-box" placeholder="e.g. name@maatram.org or 9840112233" required autocomplete="username">
+          </div>
+
+          <div class="form-group-wrap">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+              <label class="form-label-custom" for="loginPassword" style="margin-bottom: 0;">Password</label>
+              <a href="javascript:void(0)" onclick="showToast('Password recovery token dispatched', 'info')" style="font-size: 0.78rem; color: var(--purple-primary); font-weight: 600;">Forgot?</a>
+            </div>
+            <div style="position: relative;">
+              <input type="password" id="loginPassword" class="form-input-box" placeholder="Enter your password" required autocomplete="current-password" style="padding-right: 42px;">
+              <button type="button" class="toggle-password-btn" data-target="loginPassword" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer;" aria-label="Show password">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-form-submit" id="loginSubmitBtn">
+            <span>Sign In to Portal</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div style="text-align: center; margin: 1.25rem 0 0.85rem; font-size: 0.85rem; color: var(--text-muted);">
+          Don't have an account? <a href="javascript:void(0)" onclick="switchToRegister()" style="color: var(--purple-primary); font-weight: 700;">Register Here</a>
+        </div>
+
+        <!-- Quick perspective selector for verified evaluations -->
+        <div style="border-top: 1px solid var(--border-card); padding-top: 1rem; margin-top: 1rem;">
+          <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.65rem; text-align: center;">
+            <i class="fa-solid fa-bolt text-purple me-1"></i> Quick Sign-In Options
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem;">
+            <button type="button" class="btn-role-quickselect" data-email="admin@maatram.org" data-pass="admin123" style="background: var(--bg-page); border: 1px solid var(--border-card); border-radius: 10px; padding: 0.45rem; font-size: 0.75rem; font-weight: 700; color: var(--text-dark); cursor: pointer; text-align: center;">
+              👑 Managing Trustee
+            </button>
+            <button type="button" class="btn-role-quickselect" data-email="staff@maatram.org" data-pass="staff123" style="background: var(--bg-page); border: 1px solid var(--border-card); border-radius: 10px; padding: 0.45rem; font-size: 0.75rem; font-weight: 700; color: var(--text-dark); cursor: pointer; text-align: center;">
+              🛡️ Operations Staff
+            </button>
+            <button type="button" class="btn-role-quickselect" data-email="kavitha.r@maatram.org" data-pass="volunteer123" style="background: var(--bg-page); border: 1px solid var(--border-card); border-radius: 10px; padding: 0.45rem; font-size: 0.75rem; font-weight: 700; color: var(--text-dark); cursor: pointer; text-align: center;">
+              ⭐ Top Volunteer
+            </button>
+            <button type="button" class="btn-role-quickselect" data-email="student.anand@maatram.org" data-pass="student123" style="background: var(--bg-page); border: 1px solid var(--border-card); border-radius: 10px; padding: 0.45rem; font-size: 0.75rem; font-weight: 700; color: var(--text-dark); cursor: pointer; text-align: center;">
+              🎓 Student Scholar
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Register Modal -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal-dialog-card wide">
+      <div class="modal-header-block">
+        <div>
+          <h3 class="modal-header-title">Join Maatram Connect</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">Register as a verified volunteer in Tamil Nadu</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('registerModal')" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-block">
+        <div id="regErrorBanner" style="display: none;"></div>
+
+        <form id="modalRegisterForm">
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="regFullName">Full Name *</label>
+              <input type="text" id="regFullName" class="form-input-box" required placeholder="e.g. Anandhan Murugan">
+            </div>
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="regEmail">Email Address *</label>
+              <input type="email" id="regEmail" class="form-input-box" required placeholder="name@example.com">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="regPhone">Mobile Number *</label>
+              <input type="tel" id="regPhone" class="form-input-box" required placeholder="9840112233">
+            </div>
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="regPassword">Password *</label>
+              <input type="password" id="regPassword" class="form-input-box" required placeholder="At least 6 characters">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="regDistrict">Home District *</label>
+              <select id="regDistrict" class="form-input-box">
+                <option value="Chennai" selected>Chennai</option>
+                <option value="Coimbatore">Coimbatore</option>
+                <option value="Madurai">Madurai</option>
+                <option value="Tiruchirappalli">Tiruchirappalli</option>
+                <option value="Salem">Salem</option>
+                <option value="Tirunelveli">Tirunelveli</option>
+                <option value="Erode">Erode</option>
+                <option value="Vellore">Vellore</option>
+                <option value="Thanjavur">Thanjavur</option>
+              </select>
+            </div>
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="regCollege">College / Institution</label>
+              <input type="text" id="regCollege" class="form-input-box" placeholder="e.g. Anna University, CEG Campus">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="regSkills">Key Skills</label>
+              <input type="text" id="regSkills" class="form-input-box" placeholder="e.g. Teaching, Event Logistics, Coding">
+            </div>
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="regAvailability">Availability</label>
+              <select id="regAvailability" class="form-input-box">
+                <option value="Weekends" selected>Weekends</option>
+                <option value="Full-time">Full-time</option>
+                <option value="Evenings">Evenings</option>
+                <option value="On-demand">On-demand</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-form-submit" id="regSubmitBtn" style="margin-top: 0.5rem;">
+            <span>Complete Registration</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 1.25rem; font-size: 0.85rem; color: var(--text-muted);">
+          Already registered? <a href="javascript:void(0)" onclick="switchToLogin()" style="color: var(--purple-primary); font-weight: 700;">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Student Application Modal (7-Stage Pipeline) -->
+  <div class="modal-overlay" id="studentModal">
+    <div class="modal-dialog-card wide">
+      <div class="modal-header-block">
+        <div>
+          <h3 class="modal-header-title">Student Scholarship Application</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">7-Stage Transparent Scholarship & Mentorship Verification</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('studentModal')" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-block">
+        <div id="stuErrorBanner" style="display: none;"></div>
+
+        <form id="studentApplicationForm">
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="stuFullName">Applicant Full Name *</label>
+              <input type="text" id="stuFullName" class="form-input-box" required placeholder="e.g. Anandhan Murugan">
+            </div>
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="stuId">Student Roll / Register Number *</label>
+              <input type="text" id="stuId" class="form-input-box" required placeholder="e.g. 21CS045">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem;">
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="stuCollege">College / University Name *</label>
+              <input type="text" id="stuCollege" class="form-input-box" required placeholder="e.g. Madurai Kamaraj University">
+            </div>
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="stuDept">Department *</label>
+              <input type="text" id="stuDept" class="form-input-box" required placeholder="e.g. Physics">
+            </div>
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="stuYear">Year of Study</label>
+              <select id="stuYear" class="form-input-box">
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year" selected>3rd Year</option>
+                <option value="Final Year">Final Year</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="stuDistrict">Home District *</label>
+              <select id="stuDistrict" class="form-input-box">
+                <option value="Chennai">Chennai</option>
+                <option value="Coimbatore">Coimbatore</option>
+                <option value="Madurai" selected>Madurai</option>
+                <option value="Tiruchirappalli">Tiruchirappalli</option>
+                <option value="Salem">Salem</option>
+                <option value="Tirunelveli">Tirunelveli</option>
+              </select>
+            </div>
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="stuArea">Area / Taluk *</label>
+              <input type="text" id="stuArea" class="form-input-box" required placeholder="e.g. Melur Taluk">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="stuEmail">Email Address *</label>
+              <input type="email" id="stuEmail" class="form-input-box" required placeholder="anand@example.com">
+            </div>
+            <div class="form-group-wrap">
+              <label class="form-label-custom" for="stuPhone">Mobile Number *</label>
+              <input type="tel" id="stuPhone" class="form-input-box" required placeholder="9876543210">
+            </div>
+          </div>
+
+          <div class="form-group-wrap">
+            <label class="form-label-custom" for="stuSop">Statement of Purpose / Family Financial Background</label>
+            <textarea id="stuSop" rows="3" class="form-input-box" placeholder="Briefly describe family circumstances, academic goals, and why you are applying..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-form-submit" id="stuSubmitBtn">
+            <span>Submit Application to Pipeline</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Opportunities Viewer Modal -->
+  <div class="modal-overlay" id="opportunitiesModal">
+    <div class="modal-dialog-card wide">
+      <div class="modal-header-block">
+        <div>
+          <h3 class="modal-header-title">Volunteering Opportunities</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">Active Grassroots Drives Across Tamil Nadu Districts</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('opportunitiesModal')" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-block" id="oppsModalList">
+        <!-- Dynamically loaded -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Live Leaderboard Modal -->
+  <div class="modal-overlay" id="leaderboardModal">
+    <div class="modal-dialog-card wide">
+      <div class="modal-header-block">
+        <div>
+          <h3 class="modal-header-title">Volunteer Leaderboard</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">Ranked Exclusively by Verified Service Hours</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('leaderboardModal')" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-block" id="leaderboardModalContent">
+        <!-- Dynamically loaded -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Contributions Modal -->
+  <div class="modal-overlay" id="contributionsModal">
+    <div class="modal-dialog-card">
+      <div class="modal-header-block">
+        <div>
+          <h3 class="modal-header-title">My Contributions</h3>
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0;">Verified service hours & recognized milestones</p>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('contributionsModal')" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-block" id="contributionsModalContent">
+        <!-- Dynamically loaded -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: Profile Modal -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-dialog-card">
+      <div class="modal-header-block">
+        <h3 class="modal-header-title">Volunteer Profile</h3>
+        <button type="button" class="modal-close-btn" onclick="closeModal('profileModal')" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-block" id="profileModalContent">
+        <!-- Dynamically loaded -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8: About Maatram Modal -->
+  <div class="modal-overlay" id="aboutModal">
+    <div class="modal-dialog-card">
+      <div class="modal-header-block">
+        <h3 class="modal-header-title">About Maatram Foundation</h3>
+        <button type="button" class="modal-close-btn" onclick="closeModal('aboutModal')" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body-block" style="font-size: 0.92rem; line-height: 1.65; color: var(--text-dark);">
+        <p>
+          <strong>MAATRAM Foundation (மாற்றம்)</strong> is a registered non-profit educational and community development organization based in Tamil Nadu, India.
+        </p>
+        <p style="margin-top: 0.75rem;">
+          Our core mission is to provide <strong>100% free higher education scholarships</strong> to brilliant students from impoverished rural families, while coordinating a statewide network of dedicated youth volunteers.
+        </p>
+        <div style="background: var(--purple-soft); border-radius: 14px; padding: 1rem; margin: 1.25rem 0; border: 1px solid var(--purple-light);">
+          <strong style="color: var(--purple-dark); font-size: 0.95rem;">Key Pillars:</strong>
+          <ul style="margin: 0.5rem 0 0 1.25rem; font-size: 0.88rem; color: var(--text-secondary);">
+            <li>Merit-cum-means student scholarship endowment</li>
+            <li>Transparent 7-stage verification lifecycle</li>
+            <li>Zero simulated hours – 100% verified field service</li>
+            <li>Disaster mitigation & rural youth skill empowerment</li>
+          </ul>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0;">
+          Founded under the managing trusteeship of Sujeeth Kumar and partnered with premier academic institutions across South India.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast Container -->
+  <div id="toastPopup" class="toast-notice" role="status" aria-live="polite"></div>
+
+  <!-- JavaScript Frontend Controller -->
+  <script src="script.js"></script>
+</body>
+</html>

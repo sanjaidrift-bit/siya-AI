@@ -1,0 +1,23 @@
+{
+  "name": "maatram-volunteer-platform",
+  "version": "2.0.0",
+  "description": "MAATRAM - Volunteer Management & Student Registration Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "serve": "node server.js",
+    "python": "python app.py",
+    "py": "py app.py",
+    "seed": "python seed_data.py"
+  },
+  "keywords": [
+    "maatram",
+    "volunteer-management",
+    "student-scholarship",
+    "full-stack",
+    "tamil-nadu"
+  ],
+  "author": "MAATRAM Foundation",
+  "license": "MIT"
+}

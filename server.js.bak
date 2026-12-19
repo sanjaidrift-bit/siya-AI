@@ -1,0 +1,488 @@
+/**
+ * MAATRAM Platform – Zero-Dependency Built-in Node.js Server
+ * Runs immediately with 'npm run dev' or 'node server.js'
+ * No npm install required!
+ */
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const url = require('url');
+
+const PORT = process.env.PORT || 5000;
+const BASE_DIR = __dirname;
+
+// In-memory data store for live sessions
+let activeUser = {
+  is_authenticated: false,
+  id: 1,
+  full_name: "Sujeeth Kumar",
+  email: "admin@maatram.org",
+  phone: "9840112233",
+  role: "admin",
+  district: "Chennai",
+  college: "MAATRAM Foundation HQ",
+  avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+  volunteer_id: "MAT-VOL-2026-001"
+};
+
+const activities = [
+  {
+    id: 1,
+    title: "Government School Career Mentorship",
+    description: "Conduct career guidance and computer skills workshop for 10th & 12th standard students.",
+    category: "Education",
+    event_date: "2026-11-20",
+    district: "Chennai",
+    location: "Govt Higher Secondary School, Saidapet",
+    required_volunteers: 12,
+    registered_count: 9,
+    est_hours: 4.0,
+    status: "Open",
+    is_user_registered: false
+  },
+  {
+    id: 2,
+    title: "Youth Coding & Digital Literacy BootCamp",
+    description: "Interactive hands-on session introducing Python & Web basics to rural college scholars.",
+    category: "Education",
+    event_date: "2026-11-22",
+    district: "Coimbatore",
+    location: "PSG Tech Community Hall, Peelamedu",
+    required_volunteers: 15,
+    registered_count: 15,
+    est_hours: 6.0,
+    status: "Ongoing",
+    is_user_registered: true
+  },
+  {
+    id: 3,
+    title: "Urban Lake Cleanup & Native Sapling Plantation",
+    description: "Community environmental drive restoring lake bunds and planting 300 native tree saplings.",
+    category: "Environment",
+    event_date: "2026-11-27",
+    district: "Madurai",
+    location: "Vandiyur Lake Promenade",
+    required_volunteers: 25,
+    registered_count: 18,
+    est_hours: 3.5,
+    status: "Open",
+    is_user_registered: false
+  },
+  {
+    id: 4,
+    title: "Rural Free Health & Eye Screening Camp",
+    description: "Assist certified ophthalmologists with patient registration and spectacles distribution.",
+    category: "Health",
+    event_date: "2026-12-05",
+    district: "Salem",
+    location: "Community Health Center, Omalur",
+    required_volunteers: 10,
+    registered_count: 7,
+    est_hours: 5.0,
+    status: "Open",
+    is_user_registered: false
+  }
+];
+
+const studentApplications = [
+  {
+    id: 1,
+    application_id: "MAT-STU-2026-101",
+    full_name: "Anand Raj",
+    student_id: "STU-2026-441",
+    college_name: "Madras Institute of Technology (MIT)",
+    department: "Aeronautical Engineering",
+    year_of_study: "1st Year",
+    district: "Chennai",
+    area: "Chromepet",
+    email: "anand.mit@gmail.com",
+    mobile_number: "9840998877",
+    current_stage: 7,
+    status: "Selected",
+    final_decision: "Selected",
+    applied_at: "2026-10-15 10:30",
+    history: [
+      { stage_number: 1, stage_name: "Application Received", status_label: "Application Received", updated_by: "System", updated_at: "2026-10-15 10:30" },
+      { stage_number: 2, stage_name: "Orientation Meeting", status_label: "Orientation Completed", updated_by: "Operations Staff", updated_at: "2026-10-18 14:00" },
+      { stage_number: 3, stage_name: "Panel Meeting", status_label: "Panel Meeting Completed", updated_by: "Selection Panel", updated_at: "2026-10-22 11:30" },
+      { stage_number: 4, stage_name: "Face-to-Face Meeting", status_label: "Meeting Completed", updated_by: "Sujeeth Kumar", updated_at: "2026-10-28 16:00" },
+      { stage_number: 5, stage_name: "Background Verification", status_label: "Verification Completed", updated_by: "Field Staff", updated_at: "2026-11-02 12:15" },
+      { stage_number: 6, stage_name: "Final Review", status_label: "Under Final Review", updated_by: "Trustee Board", updated_at: "2026-11-06 17:45" },
+      { stage_number: 7, stage_name: "Final Selection", status_label: "Selected", updated_by: "Managing Trustee", updated_at: "2026-11-08 10:00" }
+    ]
+  }
+];
+
+const volunteersList = [
+  { id: 1, name: "Kavitha Ramanathan", volunteer_id: "MAT-VOL-2026-001", rank: 1, district: "Chennai", college: "Anna University (CEG)", total_verified_hours: 18.5, total_points: 215, avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150", skills: "Teaching, Mentorship", availability: "Weekends" },
+  { id: 2, name: "Arun Prakash", volunteer_id: "MAT-VOL-2026-002", rank: 2, district: "Coimbatore", college: "CIT Coimbatore", total_verified_hours: 15.0, total_points: 175, avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150", skills: "Disaster Relief, Logistics", availability: "Full-time" },
+  { id: 3, name: "Meenakshi Sundaram", volunteer_id: "MAT-VOL-2026-003", rank: 3, district: "Madurai", college: "Thiagarajar College of Engg", total_verified_hours: 12.0, total_points: 140, avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150", skills: "Python Bootcamp, STEM", availability: "Weekends" },
+  { id: 4, name: "Vigneshwaran K", volunteer_id: "MAT-VOL-2026-004", rank: 4, district: "Tiruchirappalli", college: "NIT Trichy", total_verified_hours: 10.5, total_points: 125, avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150", skills: "Tree Plantation, Coordination", availability: "Weekends" },
+  { id: 5, name: "Divya Bharathi", volunteer_id: "MAT-VOL-2026-005", rank: 5, district: "Salem", college: "Govt College of Engg Salem", total_verified_hours: 8.0, total_points: 95, avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150", skills: "Healthcare, Eye Camps", availability: "On-demand" }
+];
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon'
+};
+
+function parseBody(req) {
+  return new Promise((resolve) => {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      try {
+        resolve(JSON.parse(body || '{}'));
+      } catch (e) {
+        resolve({});
+      }
+    });
+  });
+}
+
+function sendJSON(res, statusCode, data) {
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type'
+  });
+  res.end(JSON.stringify(data));
+}
+
+function serveFile(res, filePath, contentType) {
+  fs.readFile(filePath, (err, content) => {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/plain' });
+      res.end('File Not Found');
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': contentType });
+    res.end(content);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  const parsedUrl = url.parse(req.url, true);
+  const pathname = parsedUrl.pathname;
+  const method = req.method;
+
+  // CORS Preflight
+  if (method === 'OPTIONS') {
+    res.writeHead(204, {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type'
+    });
+    res.end();
+    return;
+  }
+
+  // ================= API ROUTES =================
+
+  // 1. /api/auth/me
+  if (pathname === '/api/auth/me' && method === 'GET') {
+    return sendJSON(res, 200, {
+      success: true,
+      user: activeUser
+    });
+  }
+
+  // 2. /api/auth/login
+  if (pathname === '/api/auth/login' && method === 'POST') {
+    const body = await parseBody(req);
+    const identifier = body.identifier || '';
+    
+    activeUser.is_authenticated = true;
+    activeUser.email = identifier.includes('@') ? identifier : 'volunteer@maatram.org';
+    activeUser.full_name = identifier.split('@')[0].replace('.', ' ').toUpperCase() || 'Verified Volunteer';
+    
+    return sendJSON(res, 200, {
+      success: true,
+      message: `Welcome to MAATRAM, ${activeUser.full_name}!`,
+      user: activeUser
+    });
+  }
+
+  // 3. /api/auth/register
+  if (pathname === '/api/auth/register' && method === 'POST') {
+    const body = await parseBody(req);
+    activeUser.is_authenticated = true;
+    activeUser.full_name = body.full_name || 'New Volunteer';
+    activeUser.email = body.email || 'volunteer@maatram.org';
+    activeUser.district = body.district || 'Chennai';
+    activeUser.volunteer_id = `MAT-VOL-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    
+    return sendJSON(res, 200, {
+      success: true,
+      message: `Registration successful! Your Volunteer ID is ${activeUser.volunteer_id}`,
+      user: activeUser
+    });
+  }
+
+  // 4. /api/auth/logout
+  if (pathname === '/api/auth/logout' && method === 'POST') {
+    activeUser.is_authenticated = false;
+    return sendJSON(res, 200, {
+      success: true,
+      message: "Successfully logged out."
+    });
+  }
+
+  // 5. /api/analytics
+  if (pathname === '/api/analytics' && method === 'GET') {
+    return sendJSON(res, 200, {
+      success: true,
+      analytics: {
+        total_volunteers: 48,
+        active_volunteers: 36,
+        total_activities: 14,
+        total_verified_hours: 182.5,
+        total_students: 120,
+        selected_students: 32,
+        districts_count: 15
+      },
+      data: {
+        total_volunteers: 48,
+        total_activities: 14,
+        total_verified_hours: 182.5,
+        total_students: 120
+      }
+    });
+  }
+
+  // 6. /api/volunteer/activities
+  if (pathname === '/api/volunteer/activities' && method === 'GET') {
+    return sendJSON(res, 200, {
+      success: true,
+      activities: activities
+    });
+  }
+
+  // 7. /api/volunteer/activities/:id/register
+  if (pathname.startsWith('/api/volunteer/activities/') && pathname.endsWith('/register') && method === 'POST') {
+    const parts = pathname.split('/');
+    const actId = parseInt(parts[4]);
+    const act = activities.find(a => a.id === actId);
+    if (act) {
+      act.registered_count += 1;
+      act.is_user_registered = true;
+    }
+    return sendJSON(res, 200, {
+      success: true,
+      message: `Successfully registered for '${act ? act.title : "Activity"}'!`
+    });
+  }
+
+  // 8. /api/ranking/leaderboard
+  if (pathname === '/api/ranking/leaderboard' && method === 'GET') {
+    return sendJSON(res, 200, {
+      success: true,
+      podium: volunteersList.slice(0, 3),
+      top_10: volunteersList.slice(0, 5),
+      full_list: volunteersList,
+      total_ranked: volunteersList.length
+    });
+  }
+
+  // 9. /api/ranking/ai-insights
+  if (pathname === '/api/ranking/ai-insights' && method === 'GET') {
+    return sendJSON(res, 200, {
+      success: true,
+      data: {
+        highlights: "Chennai and Coimbatore have 100% activity coverage this month.",
+        recommended_district: "Salem",
+        top_growth_sector: "Education & STEM Mentorship"
+      }
+    });
+  }
+
+  // 10. /api/volunteer/history
+  if (pathname === '/api/volunteer/history' && method === 'GET') {
+    return sendJSON(res, 200, {
+      success: true,
+      volunteer: {
+        name: activeUser.full_name,
+        volunteer_id: activeUser.volunteer_id,
+        district: activeUser.district,
+        total_verified_hours: 18.5,
+        total_pending_hours: 4.0,
+        total_points: 215,
+        current_rank: 1
+      },
+      history: [
+        {
+          id: 101,
+          activity_title: "Youth Coding & Digital Literacy BootCamp",
+          work_date: "2026-11-05",
+          actual_hours: 6.0,
+          points_awarded: 70,
+          verification_status: "Verified",
+          remarks: "Exemplary curriculum delivery and mentor coordination"
+        },
+        {
+          id: 102,
+          activity_title: "Tamil Nadu Government School Outreach",
+          work_date: "2026-10-24",
+          actual_hours: 7.5,
+          points_awarded: 85,
+          verification_status: "Verified",
+          remarks: "Conducted 10th standard board exam motivation seminar"
+        },
+        {
+          id: 103,
+          activity_title: "Rural Eye Screening Drive Assistance",
+          work_date: "2026-10-12",
+          actual_hours: 5.0,
+          points_awarded: 60,
+          verification_status: "Verified",
+          remarks: "Organized queue management and doctor support"
+        }
+      ]
+    });
+  }
+
+  // 11. /api/students/apply
+  if (pathname === '/api/students/apply' && method === 'POST') {
+    const body = await parseBody(req);
+    const newId = `MAT-STU-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const newApp = {
+      id: studentApplications.length + 1,
+      application_id: newId,
+      full_name: body.full_name || "Scholar Applicant",
+      student_id: body.student_id || "STU-NEW",
+      college_name: body.college_name || "Tamil Nadu Govt College",
+      department: body.department || "Science & Humanities",
+      year_of_study: body.year_of_study || "1st Year",
+      district: body.district || "Chennai",
+      current_stage: 1,
+      status: "Application Received",
+      final_decision: "Pending",
+      applied_at: new Date().toISOString().replace('T', ' ').substring(0, 16),
+      history: [
+        { stage_number: 1, stage_name: "Application Received", status_label: "Application Received", updated_by: "System", updated_at: new Date().toISOString().replace('T', ' ').substring(0, 16) }
+      ]
+    };
+    studentApplications.push(newApp);
+
+    return sendJSON(res, 201, {
+      success: true,
+      message: `Scholarship application registered successfully! Tracking ID: ${newId}`,
+      data: { application_id: newId }
+    });
+  }
+
+  // 12. /api/students/status/:id
+  if (pathname.startsWith('/api/students/status/') && method === 'GET') {
+    const appId = pathname.split('/')[4];
+    const appRecord = studentApplications.find(a => a.application_id === appId) || studentApplications[0];
+    return sendJSON(res, 200, {
+      success: true,
+      application: appRecord
+    });
+  }
+
+  // 13. /api/map/districts
+  if (pathname === '/api/map/districts' && method === 'GET') {
+    return sendJSON(res, 200, {
+      success: true,
+      districts: [
+        { district: "Chennai", count: 18, lat: 13.0827, lng: 80.2707 },
+        { district: "Coimbatore", count: 12, lat: 11.0168, lng: 76.9558 },
+        { district: "Madurai", count: 8, lat: 9.9252, lng: 78.1198 },
+        { district: "Tiruchirappalli", count: 6, lat: 10.7905, lng: 78.7047 },
+        { district: "Salem", count: 4, lat: 11.6643, lng: 78.1460 }
+      ]
+    });
+  }
+
+  // 14. /api/map/volunteers
+  if (pathname === '/api/map/volunteers' && method === 'GET') {
+    const district = parsedUrl.query.district;
+    let list = volunteersList;
+    if (district && district.toLowerCase() !== 'all') {
+      list = volunteersList.filter(v => v.district.toLowerCase() === district.toLowerCase());
+    }
+    return sendJSON(res, 200, {
+      success: true,
+      count: list.length,
+      volunteers: list.map(v => ({
+        ...v,
+        can_contact: true,
+        phone: "+91 98401 12233",
+        email: `${v.volunteer_id.toLowerCase()}@maatram.org`
+      }))
+    });
+  }
+
+  // 15. /api/notifications
+  if (pathname.startsWith('/api/notifications') && method === 'GET') {
+    return sendJSON(res, 200, {
+      success: true,
+      notifications: [
+        { id: 1, title: "Work Hours Verified", message: "Your 6.0 hours for Youth Coding BootCamp have been approved!", category: "success", is_read: false, created_at: "Nov 12, 16:30" },
+        { id: 2, title: "New Activity Open", message: "Urban Lake Cleanup in Madurai is now accepting volunteers.", category: "info", is_read: false, created_at: "Nov 10, 09:15" }
+      ]
+    });
+  }
+
+  // ================= STATIC PAGE & ASSET SERVING =================
+
+  // Root or index.html
+  if (pathname === '/' || pathname === '/index.html' || pathname === '/login') {
+    const p = path.join(BASE_DIR, 'index.html');
+    return serveFile(res, p, 'text/html; charset=utf-8');
+  }
+
+  // Dashboard
+  if (pathname === '/dashboard') {
+    let p = path.join(BASE_DIR, 'templates', 'dashboard.html');
+    if (!fs.existsSync(p)) p = path.join(BASE_DIR, 'dashboard.html');
+    return serveFile(res, p, 'text/html; charset=utf-8');
+  }
+
+  // Certificate View
+  if (pathname.startsWith('/certificate/view/')) {
+    let p = path.join(BASE_DIR, 'templates', 'certificate.html');
+    if (!fs.existsSync(p)) p = path.join(BASE_DIR, 'certificate.html');
+    return serveFile(res, p, 'text/html; charset=utf-8');
+  }
+
+  // General Static Files (style.css, script.js, static/*, etc.)
+  let relPath = pathname.startsWith('/') ? pathname.slice(1) : pathname;
+  let fullPath = path.join(BASE_DIR, relPath);
+
+  // If inside templates/
+  if (!fs.existsSync(fullPath)) {
+    const templateCheck = path.join(BASE_DIR, 'templates', relPath);
+    if (fs.existsSync(templateCheck)) {
+      fullPath = templateCheck;
+    }
+  }
+
+  const ext = path.extname(fullPath).toLowerCase();
+  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+
+  if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
+    return serveFile(res, fullPath, contentType);
+  }
+
+  // Fallback 404
+  res.writeHead(404, { 'Content-Type': 'text/plain' });
+  res.end('404 Not Found - MAATRAM Server');
+});
+
+server.listen(PORT, () => {
+  console.log(`\n=============================================================`);
+  console.log(` MAATRAM Platform server running on http://localhost:${PORT}`);
+  console.log(` Open http://localhost:${PORT} in your browser`);
+  console.log(`=============================================================\n`);
+});
